@@ -1,5 +1,6 @@
 import { loadData, plateImg, vtName, resolveIfAllIds, richText, localNameSpan } from "./data.js";
 import { expandOccurrences, dateLabel, timeRange } from "./programme.js";
+import { galleryHtml, initGalleries } from "./gallery.js";
 
 async function main() {
   const data = await loadData();
@@ -79,6 +80,8 @@ async function main() {
       </div>
     </section>` : ""}
 
+    ${galleryHtml(data.galleries[artist.id], { label: "At Memory Library 2026" })}
+
     ${(expanded.length || pmfAppearances.length) ? `
     <section class="section-pad-sm reveal">
       <div class="wrap grid">
@@ -106,6 +109,7 @@ async function main() {
       </div>
     </section>`;
 
+  initGalleries(host);
   document.dispatchEvent(new CustomEvent("content:rendered"));
 }
 

@@ -3,7 +3,7 @@
 // (What's On list + Timetable). Occurrences are the schedulable unit;
 // Events carry the descriptive content; Ongoing events (exhibitions,
 // installations) are not exploded into repeated occurrences.
-import { resolveRefs, resolveIfAllIds } from "./data.js";
+import { resolveRefs, resolveIfAllIds, getNow } from "./data.js";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -23,6 +23,15 @@ export function festivalDates(data) {
     d = new Date(d.getTime() + DAY_MS);
   }
   return dates;
+}
+
+// True once the last festival day is over. Pages use this to switch from
+// "what's on" mode (booking links, opening hours, notify forms) to a record
+// of what happened, without anyone having to edit the sheet. Respects the
+// ?at= preview parameter via getNow().
+export function festivalHasEnded(data, now = getNow()) {
+  const dates = festivalDates(data);
+  return now > new Date(`${dates[dates.length - 1]}T23:59:59`);
 }
 
 export function dateLabel(dateStr, opts = {}) {

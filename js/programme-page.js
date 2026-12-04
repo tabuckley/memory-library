@@ -1,5 +1,5 @@
 import { loadData, plateImg } from "./data.js";
-import { expandOccurrences, dateLabel, timeRange, dateTextForOngoing, dateTextForGroup, mostCommonOcc } from "./programme.js";
+import { expandOccurrences, dateLabel, timeRange, dateTextForOngoing, dateTextForGroup, mostCommonOcc, festivalHasEnded } from "./programme.js";
 
 // Past Makes Future's individual conference talks have their own running
 // order on the Past Makes Future page rather than becoming separate
@@ -43,7 +43,7 @@ function card(event, strand, dateText, location, status) {
       <p class="t-meta programme-card__meta">${event.type}${strand ? ` · ${strand.name}` : ""}</p>
       <p class="t-intro programme-card__title">${cardTitle(event)}</p>
       <p class="t-body programme-card__blurb">${event.blurb}</p>
-      <p class="t-meta programme-card__status">${dateText}${location ? ` · ${location}` : ""} · <span class="status ${statusClass(status)}">${status}</span></p>
+      <p class="t-meta programme-card__status">${dateText}${location ? ` · ${location}` : ""}${status ? ` · <span class="status ${statusClass(status)}">${status}</span>` : ""}</p>
     </div>
   </a>`;
 }
@@ -53,6 +53,13 @@ async function main() {
   const expanded = expandOccurrences(data);
 
   const ongoingEvents = data.events.filter((e) => e.mode === "ongoing");
+  // Once the festival is over, booking labels and opening hours are noise:
+  // the page becomes an index of what happened.
+  const ended = festivalHasEnded(data);
+  if (ended) {
+    document.querySelectorAll("[data-live-only]").forEach((el) => el.remove());
+    document.querySelectorAll("[data-ended-text]").forEach((el) => { el.textContent = el.dataset.endedText; });
+  }
 
   const groups = new Map();
   for (const x of expanded) {
@@ -67,18 +74,19 @@ async function main() {
 
   document.getElementById("programme-ongoing").innerHTML = ongoingEvents.map((event) => {
     const strand = data.byId.strand[event.strandId];
-    return card(event, strand, dateTextForOngoing(event), null, event.bookingStatus);
+    return card(event, strand, dateTextForOngoing(event), null, ended ? "" : event.bookingStatus);
   }).join("");
 
   document.getElementById("programme-dated").innerHTML = datedGroups.map((group) => {
     const event = group[0].event;
     const strand = group[0].strand;
     const location = [...new Set(group.map((x) => x.location.shortName))].join(" / ");
-    const status = mostCommonOcc(group).status;
+    const status = ended ? "" : mostCommonOcc(group).status;
     return card(event, strand, dateTextForGroup(group), location, status);
   }).join("");
 
-  document.getElementById("opening-hours-list").innerHTML = data.openingHours.map((h) => `
+  const hoursList = document.getElementById("opening-hours-list");
+  if (hoursList) hoursList.innerHTML = data.openingHours.map((h) => `
     <div class="opening-hours-row">
       <span class="t-meta">${dateLabel(h.date, { short: true })}</span>
       <span class="t-meta" style="opacity:.6;">${h.open}–${h.close}${h.note ? ` · ${h.note}` : ""}</span>

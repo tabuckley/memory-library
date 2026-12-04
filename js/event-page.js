@@ -1,5 +1,6 @@
 import { loadData, plateImg, vtName, resolveRefs, richText, notifyForm, requestInvitationForm, hasRealBooking } from "./data.js";
-import { expandOccurrences, dateLabel, timeRange, agendaRow, dateTextForOngoing, dateTextForGroup } from "./programme.js";
+import { expandOccurrences, dateLabel, timeRange, agendaRow, dateTextForOngoing, dateTextForGroup, festivalHasEnded } from "./programme.js";
+import { galleryHtml, initGalleries } from "./gallery.js";
 
 // Ongoing events (exhibitions, installations) don't have discrete
 // occurrence rows — they're just open whenever the venue is. Rather than
@@ -57,6 +58,14 @@ async function main() {
   const whenText = expanded.length
     ? dateTextForGroup(expanded)
     : (event.mode === "ongoing" && event.dateStart && event.dateEnd ? dateTextForOngoing(event) : null);
+  // After the festival the page becomes a record of what happened: no
+  // booking status, forms or opening hours, plus the event's photographs.
+  const ended = festivalHasEnded(data);
+  const gallery = data.galleries[event.id] || [];
+  // The hero is the gallery's first photo whenever photos.json points at it;
+  // its caption then credits the photographer instead of the sheet's
+  // pre-festival mediaCaption.
+  const heroPhoto = gallery[0] && gallery[0].src === event.imageUrl ? gallery[0] : null;
   const pmfSection = PMF_SECTION_FOR_EVENT[event.id];
   const runningOrder = pmfSection ? data.pmfSessions.filter((s) => s.section === pmfSection) : [];
   const related = event.id === "ev-pageant" && data.byId.event["ev-past-makes-future"]
@@ -77,9 +86,10 @@ async function main() {
             <p style="margin-bottom: var(--space-4);">${artists.map((a) => `<a class="link-underline" href="artist.html?slug=${a.id}">${a.name}</a>`).join(", ")}</p>` : ""}
             ${event.year ? `<p style="opacity:.55; margin-bottom: var(--space-1);">Year</p><p style="margin-bottom: var(--space-4);">${event.year}</p>` : ""}
             ${whenText ? `<p style="opacity:.55; margin-bottom: var(--space-1);">When</p><p style="margin-bottom: var(--space-4);">${whenText}</p>` : ""}
+            ${ended ? "" : `
             <p style="opacity:.55; margin-bottom: var(--space-1);">Booking</p>
             <p>${event.bookingStatus}</p>
-            ${event.bookingStatus !== "INVITATION ONLY" && hasRealBooking(event) ? `<a class="link-underline" href="${event.bookingUrl}" target="_blank" rel="noopener" style="display:inline-block; margin-top: var(--space-1);">Book &rarr;</a>` : ""}
+            ${event.bookingStatus !== "INVITATION ONLY" && hasRealBooking(event) ? `<a class="link-underline" href="${event.bookingUrl}" target="_blank" rel="noopener" style="display:inline-block; margin-top: var(--space-1);">Book &rarr;</a>` : ""}`}
           </div>
         </div>
       </div>
@@ -88,9 +98,9 @@ async function main() {
     <section class="section-pad-sm">
       <div class="wrap">
         <div class="media-plate media-plate--hero" style="--plate-ratio: 21/9; view-transition-name: ${vtName("event", event.id)};">
-          ${plateImg(event.id, "landscape", event.imageUrl)}
+          ${plateImg(event.id, "landscape", event.imageUrl, heroPhoto ? heroPhoto.alt : "")}
         </div>
-        ${event.mediaCaption ? `<p class="media-plate--hero-caption">${event.mediaCaption}</p>` : ""}
+        ${heroPhoto ? `<p class="media-plate--hero-caption">Photo: ${heroPhoto.credit}</p>` : event.mediaCaption ? `<p class="media-plate--hero-caption">${event.mediaCaption}</p>` : ""}
       </div>
     </section>
 
@@ -101,7 +111,9 @@ async function main() {
       </div>
     </section>
 
-    ${event.bookingStatus === "INVITATION ONLY" ? `
+    ${galleryHtml(gallery, { skipFirst: Boolean(heroPhoto) })}
+
+    ${ended ? "" : event.bookingStatus === "INVITATION ONLY" ? `
     <section class="section-pad-sm reveal">
       <div class="wrap">
         ${requestInvitationForm(event.id)}
@@ -128,20 +140,22 @@ async function main() {
 
     <section class="section-pad-sm tone-paper reveal">
       <div class="wrap">
-        <p class="t-meta" style="opacity:.55; margin-bottom: var(--space-6);">On the programme</p>
+        <p class="t-meta" style="opacity:.55; margin-bottom: var(--space-6);">${ended ? "When it took place" : "On the programme"}</p>
         ${(expanded.length || openDays.length) ? `<div class="open-days-grid">
           ${expanded.map((x) => `
           <a href="programme.html">
             <span class="open-day__date">${dateLabel(x.occ.date, { short: true })}</span>
             <span class="open-day__time">${timeRange(x.occ)}</span>
           </a>`).join("")}
-          ${openDays.map((h) => `
+          ${(ended ? [] : openDays).map((h) => `
           <a href="programme.html">
             <span class="open-day__date">${dateLabel(h.date, { short: true })}</span>
             <span class="open-day__time">${h.open}–${h.close}</span>
             ${h.note ? `<span class="open-day__note">${h.note}</span>` : ""}
           </a>`).join("")}
-        </div>` : `<p class="t-small" style="opacity:.6;">Part of the continuous programme - see Programme for opening hours.</p>`}
+        </div>` : ended
+          ? `<p class="t-small" style="opacity:.6;">${whenText || "Part of Memory Library, 13–21 November 2026"}.</p>`
+          : `<p class="t-small" style="opacity:.6;">Part of the continuous programme - see Programme for opening hours.</p>`}
       </div>
     </section>
 
@@ -167,6 +181,7 @@ async function main() {
       </div>
     </section>`;
 
+  initGalleries(host);
   document.dispatchEvent(new CustomEvent("content:rendered"));
 }
 

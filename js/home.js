@@ -1,4 +1,5 @@
-import { loadData, getNow } from "./data.js";
+import { loadData, getNow, vtName } from "./data.js";
+import { galleryHtml, initGalleries } from "./gallery.js";
 import { computeNowNext, dateLabel, timeRange, festivalDates } from "./programme.js";
 
 function occTeaser(x) {
@@ -34,6 +35,10 @@ function eventHref(event) {
   return `event.html?slug=${event.id}`;
 }
 
+function festivalPhase(data, now) {
+  return computeNowNext(data, now).phase;
+}
+
 function renderLive(data, now) {
   const host = document.getElementById("live-programme");
   const result = computeNowNext(data, now);
@@ -53,8 +58,8 @@ function renderLive(data, now) {
       ? { label: "Next", title: result.next.event.title, body: occTeaser(result.next), href: eventHref(result.next.event) }
       : { label: "Next", title: "That's the day", body: "" };
   } else {
-    cellA = { label: "Memory Library", title: "This edition has closed", body: "Thank you to everyone who took part." };
-    cellB = { label: "Archive", title: "The programme lives on", body: "Browse what was made, said and collected." };
+    cellA = { label: `Memory Library · ${festivalRunLabel(data)}`, title: "Thank you for coming", body: "Did you visit? Tell us how it went →", href: "feedback.html" };
+    cellB = { label: "Still open", title: "Read and share memories", body: "Add a memory of Portsmouth to the library →", href: "memory.html" };
   }
 
   const cell = (c) => {
@@ -71,9 +76,35 @@ function renderLive(data, now) {
   host.innerHTML = `<div class="now-next">${cell(cellA)}${cell(cellB)}</div>`;
 }
 
+// One photograph per event that has festival photography, in programme
+// order, so the homepage doubles as a visual record of the nine days.
+function renderHighlights(data) {
+  const section = document.getElementById("highlights");
+  const items = data.events.filter((e) => (data.galleries[e.id] || []).length);
+  if (!section || !items.length) return;
+  document.getElementById("highlights-grid").innerHTML = items.map((e) => {
+    const photo = data.galleries[e.id][0];
+    return `
+      <a href="${eventHref(e)}">
+        <div class="media-plate" style="--plate-ratio: 4/3; view-transition-name: ${vtName("event", e.id)};">
+          <img class="plate-photo" src="${photo.src}" alt="${photo.alt}" loading="lazy" />
+        </div>
+        <p class="t-meta" style="opacity:.55; margin-top: var(--space-3);">${e.type}</p>
+        <p class="t-intro" style="margin-top: var(--space-1);">${e.title}</p>
+      </a>`;
+  }).join("");
+  section.hidden = false;
+}
+
 (async function initHome() {
   const data = await loadData();
   const now = getNow();
   renderLive(data, now);
+  if (festivalPhase(data, now) === "after") {
+    renderHighlights(data);
+    const host = document.getElementById("home-gallery");
+    host.innerHTML = galleryHtml(data.galleries.home, { label: "In the boathouse", tone: "tone-black" });
+    initGalleries(host);
+  }
   document.dispatchEvent(new CustomEvent("content:rendered"));
 })();

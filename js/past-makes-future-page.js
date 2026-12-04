@@ -1,4 +1,6 @@
 import { loadData, plateImg, vtName, notifyForm, requestInvitationForm, hasRealBooking, richText } from "./data.js";
+import { festivalHasEnded } from "./programme.js";
+import { galleryHtml, initGalleries } from "./gallery.js";
 
 async function main() {
   const data = await loadData();
@@ -7,6 +9,12 @@ async function main() {
   const confEvent = data.byId.event["ev-past-makes-future"];
   const pageantEvent = data.byId.event["ev-pageant"];
   const host = document.getElementById("pmf-content");
+  const ended = festivalHasEnded(data);
+  const gallery = data.galleries[confEvent.id] || [];
+  const hero = gallery[0] || {
+    src: "assets/img/photos/past-makes-future_audience-2025.jpg",
+    alt: "Audience members listening intently at a past Play Office artist development conference.",
+  };
 
   host.innerHTML = `
     <section class="section-pad-sm">
@@ -30,7 +38,7 @@ async function main() {
     <section class="section-pad-sm">
       <div class="wrap">
         <div class="media-plate media-plate--hero" style="--plate-ratio: 21/9; view-transition-name: pmf-hero;">
-          <img class="plate-photo" src="assets/img/photos/past-makes-future_audience-2025.jpg" alt="Audience members listening intently at a past Play Office artist development conference." loading="lazy" />
+          <img class="plate-photo" src="${hero.src}" alt="${hero.alt}" loading="lazy" />
         </div>
       </div>
     </section>
@@ -42,7 +50,9 @@ async function main() {
       </div>
     </section>
 
-    ${confEvent.bookingStatus === "INVITATION ONLY" ? `
+    ${galleryHtml(gallery, { skipFirst: true })}
+
+    ${ended ? "" : confEvent.bookingStatus === "INVITATION ONLY" ? `
     <section class="section-pad-sm">
       <div class="wrap">
         ${requestInvitationForm(confEvent.id)}
@@ -64,8 +74,8 @@ async function main() {
         <div class="grid" style="align-items:baseline; margin-bottom: var(--space-6);">
           <p class="t-title" style="grid-column: 1 / span 6;">Conference</p>
           <div style="grid-column: 8 / span 5; text-align:right;">
-            <p class="t-meta" style="opacity:.6;">${confEvent.bookingStatus} · 13:00–18:00</p>
-            ${confEvent.bookingStatus !== "INVITATION ONLY" && hasRealBooking(confEvent) ? `<a class="link-underline" href="${confEvent.bookingUrl}" target="_blank" rel="noopener" style="display:inline-block; margin-top: var(--space-1);">Book &rarr;</a>` : ""}
+            <p class="t-meta" style="opacity:.6;">${ended ? "Sat 14 Nov 2026" : confEvent.bookingStatus} · 13:00–18:00</p>
+            ${!ended && confEvent.bookingStatus !== "INVITATION ONLY" && hasRealBooking(confEvent) ? `<a class="link-underline" href="${confEvent.bookingUrl}" target="_blank" rel="noopener" style="display:inline-block; margin-top: var(--space-1);">Book &rarr;</a>` : ""}
           </div>
         </div>
       </div>
@@ -92,6 +102,7 @@ async function main() {
       </div>
     </section>`;
 
+  initGalleries(host);
   document.dispatchEvent(new CustomEvent("content:rendered"));
 }
 

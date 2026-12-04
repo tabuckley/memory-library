@@ -46,6 +46,7 @@ const SHEET_CSV_URLS = {
   events: sheetTabUrl("events"),
   occurrences: sheetTabUrl("occurrences"),
   "pmf-sessions": sheetTabUrl("pmf-sessions"),
+  memories: sheetTabUrl("memories"),
 };
 
 const FETCH_TIMEOUT_MS = 6000;
@@ -62,7 +63,7 @@ let _cache = null;
 export async function loadData() {
   if (_cache) return _cache;
 
-  const [artists, eventsRaw, occurrencesRaw, pmfSessions, locations, strands, places, openingHours, photos] = await Promise.all([
+  const [artists, eventsRaw, occurrencesRaw, pmfSessions, locations, strands, places, openingHours, photos, galleries] = await Promise.all([
     loadSheetTable("artists", normalizeArtist, "artists", "discipline"),
     loadSheetTable("events", normalizeEvent, "events", "bookingStatus"),
     loadSheetTable("occurrences", normalizeOccurrence, "occurrences", "startTime"),
@@ -72,6 +73,7 @@ export async function loadData() {
     fetchJSON("places"),
     fetchJSON("opening-hours"),
     fetchJSON("photos"),
+    fetchJSON("galleries").catch(() => ({})),
   ]);
 
   const events = eventsRaw.filter((e) => !HIDDEN_EVENT_IDS.has(e.id));
@@ -86,6 +88,10 @@ export async function loadData() {
 
   _cache = {
     artists, events, occurrences, pmfSessions, locations, strands, places, openingHours,
+    // Event-photography galleries keyed by event id, artist id or "home"
+    // (data/galleries.json, written by the photo export - see
+    // docs/photo-credits.md). Each entry is { src, alt, credit }.
+    galleries,
     byId: {
       artist: indexBy(artists, "id"),
       event: indexBy(events, "id"),
@@ -95,6 +101,29 @@ export async function loadData() {
     },
   };
   return _cache;
+}
+
+// Memories shared by visitors, for memory.html only (so other pages don't pay
+// for the extra fetch). Sheet tab "memories", columns:
+//   memory    - the memory itself, as it should appear (required)
+//   name      - how to credit it, e.g. "Jan, Southsea" (optional)
+//   year      - when the memory is from, e.g. "1970s" (optional)
+//   published - TRUE to show it on the site; anything else keeps it hidden
+// Nothing appears until someone has read it and ticked "published", so
+// new submissions can be pasted in unchecked and reviewed later.
+export async function loadMemories() {
+  const rows = await loadSheetTable("memories", normalizeMemory, "memories", "memory");
+  return rows.filter((m) => m.published);
+}
+
+function normalizeMemory(row) {
+  if (!row.memory || !row.memory.trim()) return null;
+  return {
+    memory: row.memory.trim(),
+    name: orNull(row.name),
+    year: orNull(row.year),
+    published: row.published === true || bool(row.published),
+  };
 }
 
 function indexBy(arr, key) {
@@ -424,7 +453,7 @@ export function placeholderSrc(seed, orientation = "landscape") {
   return `assets/img/placeholder/${name}.jpg`;
 }
 
-export function plateImg(seed, orientation = "landscape", realUrl = null) {
+export function plateImg(seed, orientation = "landscape", realUrl = null, alt = "") {
   const src = realUrl || placeholderSrc(seed, orientation);
   // Drive-hosted photos (realUrl) occasionally fail to load — Drive's image
   // endpoints throttle hotlinked (cross-site Referer) requests, so a visitor
@@ -432,7 +461,7 @@ export function plateImg(seed, orientation = "landscape", realUrl = null) {
   // back to the placeholder rather than showing a broken-image icon.
   const fallback = realUrl ? ` onerror="this.onerror=null;this.src='${placeholderSrc(seed, orientation)}'"` : "";
   const modifier = orientation === "portrait" ? " plate-photo--portrait" : "";
-  return `<img class="plate-photo${modifier}" src="${src}" alt=""${fallback} loading="lazy" />`;
+  return `<img class="plate-photo${modifier}" src="${src}" alt="${alt}"${fallback} loading="lazy" />`;
 }
 
 // A shared name lets the browser's cross-document View Transition morph

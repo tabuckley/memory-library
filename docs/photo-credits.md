@@ -62,3 +62,14 @@ convention):
 | `taznova-alam.jpg` | (none yet) |
 | `sadia-tabassum-ritu.jpg` | Credit: Minhaz uddin Rakib |
 | Thomas Buckley (hosted on Wix, not local) | Credit: Olas Fischer |
+
+## Festival photography, 13–21 November 2026
+
+Everything in `assets/img/photos/2026/` was shot during Memory Library (plus the boathouse visits just before it). Filenames follow `page_dscfNNNN_credit-name.jpg`, using the original camera frame number so you can find the full-resolution original in the Drive folders.
+
+- **@aflyc**: everything except the Resonate exhibition shots below.
+- **@oliverjohnstudio**: the Resonate installation shots, `resonate_dscf07xx/08xx_credit-oliverjohnstudio.jpg` (frames DSCF0708–0843).
+
+Which photos appear where, plus each one's alt text and credit, is listed in `data/galleries.json`. Keys are event ids, artist ids (e.g. `ahmed-nader`) or `home`. The first photo for each event is also its hero, set in `data/photos.json`. Heroes are 2400px on the long edge and gallery images 1600px.
+
+Photos were chosen by Thomas. Only photos of adults are used: please check for children in any frame (including in the background) before adding new ones.
