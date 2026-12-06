@@ -832,7 +832,14 @@ a.now-next__cell:hover { opacity: 0.7; }
 
 /* ================= MEMORY POSTCARD (memory.html "Add a memory") =================
    A copy of the back of the paper postcard. Visitors write straight onto
-   it in a blue biro hand; sending it stamps a postmark across the card. */
+   it in a blue biro hand; sending it stamps a postmark across the card.
+   Biro Script (ingoFonts) has letters only, so digits and punctuation
+   fall back to Reenie Beanie, which is loaded on memory.html. */
+@font-face {
+  font-family: 'Biro Script';
+  src: url('../assets/fonts/biro-script.ttf') format('truetype');
+  font-display: swap;
+}
 .postcard { --biro: #1d3687; --line-gap: 2.5rem; }
 .postcard__card {
   position: relative;
@@ -858,8 +865,8 @@ a.now-next__cell:hover { opacity: 0.7; }
 }
 .postcard__intro { font-size: .95rem; line-height: 1.5; max-width: 34em; margin-bottom: var(--space-4); }
 .biro {
-  font-family: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
-  font-weight: 500;
+  font-family: 'Biro Script', 'Reenie Beanie', 'Segoe Print', cursive;
+  font-weight: 400;
   color: var(--biro);
   caret-color: var(--biro);
   background: transparent;
@@ -906,7 +913,7 @@ a.now-next__cell:hover { opacity: 0.7; }
   position: absolute;
   left: -.05em;
   top: -.55em;
-  font-family: 'Caveat', cursive;
+  font-family: 'Reenie Beanie', cursive;
   font-size: 1.9rem;
   color: var(--biro);
   line-height: 1;
