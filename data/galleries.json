@@ -495,6 +495,13 @@
   ],
   "ev-queer-at-sea": [
     {
+      "src": "assets/img/photos/2026/queer-at-sea_dscf8313_credit-aflyc.jpg",
+      "alt": "Old photographs and shells laid out on a lightbox",
+      "credit": "@aflyc",
+      "w": 1600,
+      "h": 2400
+    },
+    {
       "src": "assets/img/photos/2026/launch_dscf9881_credit-aflyc.jpg",
       "alt": "A man in a cap, silhouetted between a glowing greenhouse and a wall of posters",
       "credit": "@aflyc",
@@ -518,13 +525,6 @@
     {
       "src": "assets/img/photos/2026/queer-at-sea_dscf9502_credit-aflyc.jpg",
       "alt": "A lightbox glowing on a table in a dark room",
-      "credit": "@aflyc",
-      "w": 1067,
-      "h": 1600
-    },
-    {
-      "src": "assets/img/photos/2026/queer-at-sea_dscf8313_credit-aflyc.jpg",
-      "alt": "Old photographs and shells laid out on a lightbox",
       "credit": "@aflyc",
       "w": 1067,
       "h": 1600
