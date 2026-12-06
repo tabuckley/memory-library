@@ -30,7 +30,7 @@
     },
     {
       "src": "assets/img/photos/2026/launch_dscf9419_credit-aflyc.jpg",
-      "alt": "Two guests on a yellow sofa sculpture holding memory cards",
+      "alt": "Two guests smile from orange deckchairs beside a Share a memory box",
       "credit": "@aflyc",
       "w": 1067,
       "h": 1600
@@ -357,6 +357,14 @@
   ],
   "ev-film-programme": [
     {
+      "src": "assets/img/photos/film-stills/film-programme_the-archive-of-becoming-still_credit-naznin-ahmed.jpg",
+      "alt": "Still from The Archive of Becoming by Naznin Ahmed: a line drawing of hands stirring a steaming pot",
+      "credit": "Naznin Ahmed",
+      "still": true,
+      "w": 1920,
+      "h": 1078
+    },
+    {
       "src": "assets/img/photos/film-stills/film-programme_fire-fly-still_credit-hend-el-kolaly.jpg",
       "alt": "Still from Fire Fly by Hend El-Kolaly: a glowing, colourful form floating on deep blue",
       "credit": "Hend El-Kolaly",
@@ -451,14 +459,6 @@
       "still": true,
       "w": 1600,
       "h": 798
-    },
-    {
-      "src": "assets/img/photos/film-stills/film-programme_the-archive-of-becoming-still_credit-naznin-ahmed.jpg",
-      "alt": "Still from The Archive of Becoming by Naznin Ahmed: a line drawing of hands stirring a steaming pot",
-      "credit": "Naznin Ahmed",
-      "still": true,
-      "w": 1600,
-      "h": 898
     },
     {
       "src": "assets/img/photos/film-stills/film-programme_sacrifice-and-reward-still_credit-shariba-tasnim-priya.jpg",
@@ -603,7 +603,7 @@
     },
     {
       "src": "assets/img/photos/2026/launch_dscf9419_credit-aflyc.jpg",
-      "alt": "Two guests on a yellow sofa sculpture holding memory cards",
+      "alt": "Two guests smile from orange deckchairs beside a Share a memory box",
       "credit": "@aflyc",
       "w": 1067,
       "h": 1600
@@ -1019,7 +1019,7 @@
     },
     {
       "src": "assets/img/photos/2026/launch_dscf9419_credit-aflyc.jpg",
-      "alt": "Two guests on a yellow sofa sculpture holding memory cards",
+      "alt": "Two guests smile from orange deckchairs beside a Share a memory box",
       "credit": "@aflyc",
       "w": 1067,
       "h": 1600
@@ -1413,6 +1413,13 @@
     {
       "src": "assets/img/photos/2026/home_dscf1325_credit-aflyc.jpg",
       "alt": "A hand arranges film negatives on a lightbox",
+      "credit": "@aflyc",
+      "w": 1067,
+      "h": 1600
+    },
+    {
+      "src": "assets/img/photos/2026/launch_dscf9419_credit-aflyc.jpg",
+      "alt": "Two guests smile from orange deckchairs beside a Share a memory box",
       "credit": "@aflyc",
       "w": 1067,
       "h": 1600

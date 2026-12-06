@@ -100,7 +100,7 @@ async function main() {
         <div class="media-plate media-plate--hero" style="--plate-ratio: 21/9; view-transition-name: ${vtName("event", event.id)};">
           ${plateImg(event.id, "landscape", event.imageUrl, heroPhoto ? heroPhoto.alt : "")}
         </div>
-        ${heroPhoto ? `<p class="media-plate--hero-caption">Photo: ${heroPhoto.credit}</p>` : event.mediaCaption ? `<p class="media-plate--hero-caption">${event.mediaCaption}</p>` : ""}
+        ${heroPhoto ? `<p class="media-plate--hero-caption">${heroPhoto.still ? heroPhoto.alt.split(":")[0] : `Photo: ${heroPhoto.credit}`}</p>` : event.mediaCaption ? `<p class="media-plate--hero-caption">${event.mediaCaption}</p>` : ""}
       </div>
     </section>
 

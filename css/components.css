@@ -560,8 +560,25 @@ a.now-next__cell:hover { opacity: 0.7; }
   .hero-frame__logo { width: 72%; }
 }
 
+/* Home statement: logo square and intro side by side, then the four facts
+   in an even row beneath, so nothing depends on the intro's height. */
+.statement { align-items: center; row-gap: var(--space-12); }
+.statement-facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--grid-gap);
+  margin: 0;
+  padding-top: var(--space-6);
+  border-top: 1px solid rgba(0, 0, 0, .15);
+}
+.statement-facts dt { opacity: .55; margin-bottom: var(--space-1); }
+.statement-facts dd { margin: 0; }
+@media (max-width: 900px) {
+  .statement-facts { grid-template-columns: repeat(2, 1fr); row-gap: var(--space-6); }
+}
 .statement-mark {
   aspect-ratio: 1;
+  width: 100%;
   justify-self: start;
   background: #FFFFFF;
   display: flex;
