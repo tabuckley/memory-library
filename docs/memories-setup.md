@@ -16,7 +16,7 @@ A memory only appears once **published** is TRUE, so you can paste memories in (
 
 The form is a copy of the back of the paper postcard. Visitors type onto its ruled lines in a biro hand, fill in first name, when and where, tick "can be shared" or "keep it private", and press send. A "Received" postmark is then stamped across the card.
 
-Until an endpoint is set, sending opens an email to Thomas@Thomas-buckley.com with the postcard's contents already filled in.
+Postcards are saved to the private "Memory Library – postcard submissions" Google Sheet (https://docs.google.com/spreadsheets/d/11WUv68XhG3af75IlLyEYg-Bds3RW7UD1BBF_c9b66qk/edit), via the Apps Script web app set in `MEMORY_ENDPOINT`. If `MEMORY_ENDPOINT` is ever emptied, sending opens an email to Thomas@Thomas-buckley.com with the postcard's contents already filled in.
 
 ### Sending postcards straight to a Google Sheet
 

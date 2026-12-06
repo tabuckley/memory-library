@@ -5,7 +5,7 @@ import { loadMemories } from "./data.js";
 // stamped when it's sent. Submissions go to a Google Apps Script web app
 // (see docs/memories-setup.md). Until MEMORY_ENDPOINT is set, sending
 // opens a pre-filled email instead.
-const MEMORY_ENDPOINT = "";
+const MEMORY_ENDPOINT = "https://script.google.com/macros/s/AKfycbwVP9RrT3zBy_GmRDXAa_njCQwBCASeXP00K-eHS40esNiqkMr06vSH4Xi1biLf3NKH/exec";
 const CONTACT_EMAIL = "Thomas@Thomas-buckley.com";
 
 // Memories are typed in by visitors, so never trust them as HTML.
