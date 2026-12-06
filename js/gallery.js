@@ -5,20 +5,26 @@
 // upgrades those links to open in a lightbox (<dialog>) with previous/next
 // and keyboard support.
 
-export function galleryHtml(items, { label = "Photographs", skipFirst = false, tone = "" } = {}) {
+// Items marked `still: true` are frames from artists' films rather than
+// festival photography: the heading and credits say so, and their alt text
+// already names the film and filmmaker.
+export function galleryHtml(items, { label, skipFirst = false, tone = "" } = {}) {
   const list = (items || []).slice(skipFirst ? 1 : 0);
   if (!list.length) return "";
+  const stills = list.every((p) => p.still);
+  label = label || (stills ? "Stills from the films" : "Photographs");
   const credits = [...new Set(list.map((p) => p.credit).filter(Boolean))];
+  const creditLine = stills ? "Courtesy of the filmmakers" : credits.length ? `Photography: ${credits.join(", ")}` : "";
   return `
     <section class="section-pad-sm ${tone} reveal">
       <div class="wrap">
         <div class="gallery-head">
           <p class="t-meta" style="opacity:.55;">${label}</p>
-          ${credits.length ? `<p class="t-meta" style="opacity:.55;">Photography: ${credits.join(", ")}</p>` : ""}
+          ${creditLine ? `<p class="t-meta" style="opacity:.55;">${creditLine}</p>` : ""}
         </div>
         <div class="gallery" data-gallery>
           ${list.map((p) => `
-          <a class="gallery__item" href="${p.src}" data-credit="${p.credit || ""}">
+          <a class="gallery__item" href="${p.src}" data-credit="${p.still ? "" : p.credit || ""}">
             <img src="${p.src}" alt="${p.alt}"${p.w ? ` width="${p.w}" height="${p.h}"` : ""} loading="lazy" decoding="async" />
           </a>`).join("")}
         </div>
