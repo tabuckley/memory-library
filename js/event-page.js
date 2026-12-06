@@ -38,28 +38,26 @@ const PMF_SECTION_FOR_EVENT = {};
 // "also in this strand" pick turns up, make sure Pageant's page always
 // links straight back to the Conference, and via its real URL rather than
 // the generic event.html route it doesn't actually live at.
-// Groups who took over an event's space for a session (Recollect Together).
-// A group without a logo gets a lettered tile so the row stays even.
+// Groups who took over an event's space for a session (Recollect Together),
+// listed the same way as a running order.
 function hostsHtml(hosts) {
   if (!hosts.length) return "";
-  const initials = (n) => n.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join("").slice(0, 3);
-  const when = (h) => `${h.dateEnd ? `${dateLabel(h.date, { short: true })} & ${dateLabel(h.dateEnd)}` : dateLabel(h.date)} · ${h.time}`;
+  const when = (h) => h.dateEnd ? `${dateLabel(h.date, { short: true })} & ${dateLabel(h.dateEnd)}` : dateLabel(h.date);
   return `
     <section class="section-pad-sm reveal">
       <div class="wrap">
         <p class="t-meta" style="opacity:.55; margin-bottom: var(--space-6);">The groups who hosted</p>
-        <ul class="hosts-grid">
+        <div class="hosts-list">
           ${hosts.map((h) => `
-          <li class="host">
-            <div class="host__logo">
-              ${h.logo ? `<img src="${h.logo}" alt="${h.name} logo" loading="lazy" />` : `<span class="host__initials" aria-hidden="true">${initials(h.name)}</span>`}
-            </div>
-            <p class="host__date">${when(h)}</p>
-            <h3 class="host__name">${h.name}</h3>
-            <p class="t-small host__about">${h.about}</p>
-            ${h.url ? `<a class="link-underline t-small" href="${h.url}" target="_blank" rel="noopener">${h.url.replace(/^https?:\/\//, "")}</a>` : ""}
-          </li>`).join("")}
-        </ul>
+          <div class="agenda-row">
+            <span class="agenda-row__time">${when(h)}<br />${h.time}</span>
+            <span>
+              <span class="agenda-row__title" style="display:block;">${h.name}</span>
+              <span class="agenda-row__purpose" style="display:block;">${h.about}</span>
+            </span>
+            <span class="agenda-row__who">${h.url ? `<a class="link-underline" href="${h.url}" target="_blank" rel="noopener">${h.url.replace(/^https?:\/\//, "")}</a>` : ""}</span>
+          </div>`).join("")}
+        </div>
       </div>
     </section>`;
 }
