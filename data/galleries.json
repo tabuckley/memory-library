@@ -95,8 +95,8 @@
       "src": "assets/img/photos/2026/launch_dscf8997_credit-aflyc.jpg",
       "alt": "Visitors crowd around tall wooden boards pinned with notes and photographs, a coat and hat hanging from one",
       "credit": "@aflyc",
-      "w": 1600,
-      "h": 1067
+      "w": 2400,
+      "h": 1600
     },
     {
       "src": "assets/img/photos/2026/launch_dscf9015_credit-aflyc.jpg",
@@ -179,8 +179,8 @@
       "src": "assets/img/photos/2026/launch_dscf9881_credit-aflyc.jpg",
       "alt": "A man in a cap, silhouetted between a glowing greenhouse and a wall of posters",
       "credit": "@aflyc",
-      "w": 1600,
-      "h": 1067
+      "w": 2400,
+      "h": 1600
     }
   ],
   "ev-bangladesh-workshop-1": [
@@ -495,6 +495,13 @@
   ],
   "ev-queer-at-sea": [
     {
+      "src": "assets/img/photos/2026/launch_dscf9881_credit-aflyc.jpg",
+      "alt": "A man in a cap, silhouetted between a glowing greenhouse and a wall of posters",
+      "credit": "@aflyc",
+      "w": 2400,
+      "h": 1600
+    },
+    {
       "src": "assets/img/photos/2026/boathouse_dscf8877_credit-aflyc.jpg",
       "alt": "The boathouse interior through a blue, swirling lens",
       "credit": "@aflyc",
@@ -530,13 +537,6 @@
       "h": 1600
     },
     {
-      "src": "assets/img/photos/2026/launch_dscf9881_credit-aflyc.jpg",
-      "alt": "A man in a cap, silhouetted between a glowing greenhouse and a wall of posters",
-      "credit": "@aflyc",
-      "w": 1600,
-      "h": 1067
-    },
-    {
       "src": "assets/img/photos/2026/queer-at-sea_dscf0729_credit-oliverjohnstudio.jpg",
       "alt": "The Queer at Sea! information panel on an easel, with prints hanging behind",
       "credit": "@oliverjohnstudio",
@@ -553,6 +553,13 @@
   ],
   "ev-people-library": [
     {
+      "src": "assets/img/photos/2026/launch_dscf8997_credit-aflyc.jpg",
+      "alt": "Visitors crowd around tall wooden boards pinned with notes and photographs, a coat and hat hanging from one",
+      "credit": "@aflyc",
+      "w": 2400,
+      "h": 1600
+    },
+    {
       "src": "assets/img/photos/2026/boathouse_dscf8870_credit-aflyc.jpg",
       "alt": "A glass object catching the light in the dark",
       "credit": "@aflyc",
@@ -565,13 +572,6 @@
       "credit": "@aflyc",
       "w": 1067,
       "h": 1600
-    },
-    {
-      "src": "assets/img/photos/2026/launch_dscf8997_credit-aflyc.jpg",
-      "alt": "Visitors crowd around tall wooden boards pinned with notes and photographs, a coat and hat hanging from one",
-      "credit": "@aflyc",
-      "w": 1600,
-      "h": 1067
     },
     {
       "src": "assets/img/photos/2026/launch_dscf9013_credit-aflyc.jpg",
@@ -612,15 +612,15 @@
       "src": "assets/img/photos/2026/recollect_dscf0859_credit-aflyc.jpg",
       "alt": "Close-up of hands writing on a memory card",
       "credit": "@aflyc",
-      "w": 1600,
-      "h": 1067
+      "w": 2400,
+      "h": 1600
     },
     {
       "src": "assets/img/photos/2026/launch_dscf9881_credit-aflyc.jpg",
       "alt": "A man in a cap, silhouetted between a glowing greenhouse and a wall of posters",
       "credit": "@aflyc",
-      "w": 1600,
-      "h": 1067
+      "w": 2400,
+      "h": 1600
     },
     {
       "src": "assets/img/photos/2026/recollect_dscf0759_credit-oliverjohnstudio.jpg",
@@ -997,6 +997,13 @@
   ],
   "ev-people-library-hosted": [
     {
+      "src": "assets/img/photos/2026/recollect_dscf0859_credit-aflyc.jpg",
+      "alt": "Close-up of hands writing on a memory card",
+      "credit": "@aflyc",
+      "w": 2400,
+      "h": 1600
+    },
+    {
       "src": "assets/img/photos/2026/recollect_dscf8566_credit-aflyc.jpg",
       "alt": "A box of Share a memory cards on wooden blocks between two desk lamps",
       "credit": "@aflyc",
@@ -1023,13 +1030,6 @@
       "credit": "@aflyc",
       "w": 1067,
       "h": 1600
-    },
-    {
-      "src": "assets/img/photos/2026/recollect_dscf0859_credit-aflyc.jpg",
-      "alt": "Close-up of hands writing on a memory card",
-      "credit": "@aflyc",
-      "w": 1600,
-      "h": 1067
     },
     {
       "src": "assets/img/photos/2026/recollect_dscf9498_credit-aflyc.jpg",
@@ -1330,8 +1330,8 @@
       "src": "assets/img/photos/2026/launch_dscf9881_credit-aflyc.jpg",
       "alt": "A man in a cap, silhouetted between a glowing greenhouse and a wall of posters",
       "credit": "@aflyc",
-      "w": 1600,
-      "h": 1067
+      "w": 2400,
+      "h": 1600
     },
     {
       "src": "assets/img/photos/2026/resonate_dscf0805_credit-oliverjohnstudio.jpg",
