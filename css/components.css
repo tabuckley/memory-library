@@ -824,3 +824,43 @@ a.now-next__cell:hover { opacity: 0.7; }
 }
 .memory-card blockquote { margin: 0; }
 .memory-card figcaption { margin-top: var(--space-4); opacity: .6; }
+
+/* ================= HOST GROUPS (Recollect Together) ================= */
+.hosts-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-10, 3rem) var(--space-6);
+}
+@media (max-width: 900px) { .hosts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .hosts-grid { grid-template-columns: 1fr; } }
+.host__logo {
+  aspect-ratio: 3 / 2;
+  background: #fff;
+  border: 1px solid currentColor;
+  border-color: rgba(0, 0, 0, .12);
+  display: grid;
+  place-items: center;
+  margin-bottom: var(--space-4);
+  overflow: hidden;
+}
+.host__logo { position: relative; }
+.host__logo img { position: absolute; inset: 4%; width: 92%; height: 92%; max-width: none; object-fit: contain; display: block; }
+.host__initials {
+  font-family: var(--font-mono);
+  font-size: clamp(2.5rem, 2rem + 2vw, 4rem);
+  letter-spacing: .06em;
+  color: #000;
+}
+.host__date {
+  font-family: var(--font-mono);
+  font-size: var(--size-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  opacity: .6;
+  margin-bottom: var(--space-2);
+}
+.host__name { font-size: 1.25rem; font-weight: 600; margin-bottom: var(--space-2); }
+.host__about { opacity: .8; margin-bottom: var(--space-3); }

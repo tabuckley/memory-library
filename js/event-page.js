@@ -38,6 +38,32 @@ const PMF_SECTION_FOR_EVENT = {};
 // "also in this strand" pick turns up, make sure Pageant's page always
 // links straight back to the Conference, and via its real URL rather than
 // the generic event.html route it doesn't actually live at.
+// Groups who took over an event's space for a session (Recollect Together).
+// A group without a logo gets a lettered tile so the row stays even.
+function hostsHtml(hosts) {
+  if (!hosts.length) return "";
+  const initials = (n) => n.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join("").slice(0, 3);
+  const when = (h) => `${h.dateEnd ? `${dateLabel(h.date, { short: true })} & ${dateLabel(h.dateEnd)}` : dateLabel(h.date)} · ${h.time}`;
+  return `
+    <section class="section-pad-sm reveal">
+      <div class="wrap">
+        <p class="t-meta" style="opacity:.55; margin-bottom: var(--space-6);">The groups who hosted</p>
+        <ul class="hosts-grid">
+          ${hosts.map((h) => `
+          <li class="host">
+            <div class="host__logo">
+              ${h.logo ? `<img src="${h.logo}" alt="${h.name} logo" loading="lazy" />` : `<span class="host__initials" aria-hidden="true">${initials(h.name)}</span>`}
+            </div>
+            <p class="host__date">${when(h)}</p>
+            <h3 class="host__name">${h.name}</h3>
+            <p class="t-small host__about">${h.about}</p>
+            ${h.url ? `<a class="link-underline t-small" href="${h.url}" target="_blank" rel="noopener">${h.url.replace(/^https?:\/\//, "")}</a>` : ""}
+          </li>`).join("")}
+        </ul>
+      </div>
+    </section>`;
+}
+
 function relatedHref(e) {
   if (e.id === "ev-past-makes-future") return "past-makes-future.html";
   return `event.html?slug=${e.id}`;
@@ -110,6 +136,8 @@ async function main() {
         ${event.body ? `<div class="t-body measure" style="grid-column: 7 / span 6; opacity:.85;">${richText(event.body)}</div>` : ""}
       </div>
     </section>
+
+    ${hostsHtml(data.hosts[event.id] || [])}
 
     ${galleryHtml(gallery, { skipFirst: Boolean(heroPhoto) })}
 

@@ -1,0 +1,53 @@
+{
+  "ev-people-library-hosted": [
+    {
+      "name": "Sylhet District Association",
+      "date": "2026-11-15",
+      "time": "11:00–13:00",
+      "about": "Members of Portsmouth's Sylheti community, sharing experiences of cultural heritage and life in the city.",
+      "logo": "",
+      "url": ""
+    },
+    {
+      "name": "Chat Over Chai",
+      "date": "2026-11-16",
+      "dateEnd": "2026-11-17",
+      "time": "11:00–13:00",
+      "about": "A community bringing people together across cultures, creating friendships and opportunities to share experiences.",
+      "logo": "assets/img/partners/recollect-together/chat-over-chai.png",
+      "url": "https://chatoverchai.uk"
+    },
+    {
+      "name": "Portsmouth Gambian Association",
+      "date": "2026-11-18",
+      "time": "11:00–13:00",
+      "about": "Members of Portsmouth's Gambian community, sharing stories of culture, heritage and life in the city.",
+      "logo": "",
+      "url": ""
+    },
+    {
+      "name": "POOW Media",
+      "date": "2026-11-19",
+      "time": "11:00–13:00",
+      "about": "People of Our World: sharing perspectives from across Portsmouth and exploring the stories of people who make up our communities.",
+      "logo": "assets/img/partners/recollect-together/poow-media.png",
+      "url": "https://poowmedia.com"
+    },
+    {
+      "name": "SPARK Community Space",
+      "date": "2026-11-20",
+      "time": "11:00–13:00",
+      "about": "A community built around belonging, supporting people who have experienced isolation and creating opportunities to connect.",
+      "logo": "assets/img/partners/recollect-together/spark-community-space.png",
+      "url": "https://sparkcommunityspace.co.uk"
+    },
+    {
+      "name": "Pompey Punks",
+      "date": "2026-11-21",
+      "time": "11:00–13:00",
+      "about": "Stories from Portsmouth's punk community, exploring the friendships and alternative cultures that have helped shape the city.",
+      "logo": "assets/img/partners/recollect-together/pompey-punks.png",
+      "url": "https://pompeypunks.co.uk"
+    }
+  ]
+}

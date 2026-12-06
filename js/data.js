@@ -63,7 +63,7 @@ let _cache = null;
 export async function loadData() {
   if (_cache) return _cache;
 
-  const [artists, eventsRaw, occurrencesRaw, pmfSessions, locations, strands, places, openingHours, photos, galleries] = await Promise.all([
+  const [artists, eventsRaw, occurrencesRaw, pmfSessions, locations, strands, places, openingHours, photos, galleries, hosts] = await Promise.all([
     loadSheetTable("artists", normalizeArtist, "artists", "discipline"),
     loadSheetTable("events", normalizeEvent, "events", "bookingStatus"),
     loadSheetTable("occurrences", normalizeOccurrence, "occurrences", "startTime"),
@@ -74,6 +74,7 @@ export async function loadData() {
     fetchJSON("opening-hours"),
     fetchJSON("photos"),
     fetchJSON("galleries").catch(() => ({})),
+    fetchJSON("hosts").catch(() => ({})),
   ]);
 
   const events = eventsRaw.filter((e) => !HIDDEN_EVENT_IDS.has(e.id));
@@ -92,6 +93,9 @@ export async function loadData() {
     // (data/galleries.json, written by the photo export - see
     // docs/photo-credits.md). Each entry is { src, alt, credit }.
     galleries,
+    // Groups that hosted sessions of an event, keyed by event id
+    // (data/hosts.json). Each entry is { name, date, dateEnd?, time, about, logo, url }.
+    hosts,
     byId: {
       artist: indexBy(artists, "id"),
       event: indexBy(events, "id"),
