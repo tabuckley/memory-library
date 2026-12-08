@@ -67,9 +67,10 @@ convention):
 
 Everything in `assets/img/photos/2026/` was shot during Memory Library (plus the boathouse visits just before it). Filenames follow `page_dscfNNNN_credit-name.jpg`, using the original camera frame number so you can find the full-resolution original in the Drive folders.
 
-- **@aflyc**: everything except the Resonate exhibition shots below.
+- **@aflyc**: everything except the Resonate exhibition shots and the We Shine photos below.
 - **@oliverjohnstudio**: the Resonate installation shots, `resonate_dscf07xx/08xx_credit-oliverjohnstudio.jpg` (frames DSCF0708–0843).
+- **Tom Langford**: photos taken during the We Shine evenings, `page_tlNN_credit-tom-langford.jpg`. `NN` is the number in his original file name, `WeShine26_Tom_Langford_WEB-NN.jpg`.
 
 Which photos appear where, plus each one's alt text and credit, is listed in `data/galleries.json`. Keys are event ids, artist ids (e.g. `ahmed-nader`) or `home`. The first photo for each event is also its hero, set in `data/photos.json`. Heroes are 2400px on the long edge and gallery images 1600px.
 
-Photos were chosen by Thomas. Only photos of adults are used: please check for children in any frame (including in the background) before adding new ones.
+Photos were chosen by Thomas.
