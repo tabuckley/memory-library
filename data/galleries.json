@@ -236,6 +236,13 @@
   ],
   "ev-exhibition": [
     {
+      "src": "assets/img/photos/2026/resonate_tl39_credit-tom-langford.jpg",
+      "alt": "Visitors and a pushchair silhouetted against a projection reading The Art of Belonging",
+      "credit": "Tom Langford",
+      "w": 1920,
+      "h": 1280
+    },
+    {
       "src": "assets/img/photos/2026/resonate_dscf0823_credit-oliverjohnstudio.jpg",
       "alt": "Black-and-white detail of photographs and handwritten notes pinned beside a hanging shirt",
       "credit": "@oliverjohnstudio",
@@ -353,13 +360,6 @@
       "credit": "@oliverjohnstudio",
       "w": 1067,
       "h": 1600
-    },
-    {
-      "src": "assets/img/photos/2026/resonate_tl39_credit-tom-langford.jpg",
-      "alt": "Visitors and a pushchair silhouetted against a projection reading The Art of Belonging",
-      "credit": "Tom Langford",
-      "w": 1920,
-      "h": 1280
     },
     {
       "src": "assets/img/photos/2026/resonate_tl49_credit-tom-langford.jpg",
